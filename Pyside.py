@@ -1,34 +1,58 @@
 import sys
-import PySide6
-from PySide6.QtWidgets import QApplication, QMainWindow, QPushButton
-import PySide6.QtGui.QDesktopServices
+from PySide6.QtCore import QSize, Qt, QUrl
+from PySide6.QtGui import QAction, QIcon, QKeySequence
+from PySide6.QtWidgets import (
+    QApplication,
+    QCheckBox,
+    QLabel,
+    QMainWindow,
+    QStatusBar,
+    QToolBar, 
+)
 
-class MainWindow(QMainWindow): #creating a main window
-    def __init__(self): #initializing class by calling the main class as self? may be
-        super().__init__() #creating subclass
+#creating a class mainwindow of the application
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("BioSMA Bio-signal Multivariate Analysis")
+        label = QLabel("File") #Adding label
+        label.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        self.setCentralWidget(label)
+        tb = QToolBar("File- main tool bar")#creating toolbar
+        self.addToolBar(tb)
+        button = QCheckBox(tb)
+        
 
-        self.setWindowTitle('BioSMA Bio-signal Multivariate Analysis')
-        self.setGeometry(100, 100, 1600, 1700)
-        self.setFont("Arial")
-        button = QPushButton("File")
-        button.setCheckable(True)
-        button.clicked.connect(self.the_button_was_clicked)
-# Set the central widget of the Window.
-        self.setleftWidget(button)
-        self.setGeometry(10,4,5,10)
-    def the_button_was_clicked(self):
-        print("File open")
 
-class Qdesktopservices(QApplication):
-       
 
-#opening url
-app = QApplication(sys.argv)
+        
+        filebtn = QAction("File",self)
+        filebtn.setStatusTip("")
 
-window = MainWindow()
-window.show()
 
-app.exec() #calling the function to execute the app  
+
+# #qicon 
+# def icon()
+#     self.Qvboxlayout(QIcon())
+# #adding actions to tool bar
+# D:\
+# #adding statusbar
+
+# #opening browser - define a function 
+# def openfile():
+
+# QDesktopservices.QUrl()
+
+#creating an app variable
+biosma = QApplication([])
+mwindow = MainWindow()
+mwindow.show
+biosma.exec()
+
+
+
+
+
     
 #step1: read no of channels and sampling rate in oops
 #step2: remove dc offset - calculate mean avg and subtract each data point 
