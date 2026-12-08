@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QMainWindow,
     QStatusBar,
-    QToolBar, 
+    QToolBar, QFileDialog     
 )
 
 #creating a class mainwindow of the application
@@ -21,15 +21,38 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(label)
         
         tb = QToolBar("File - main tool bar")#creating toolbar
+        tb.setIconSize(QSize(16, 16))
         self.addToolBar(tb)
               
-        filebtn = QAction("click File", self)
+        filebtn = QAction(QIcon("istockphoto-2177279919-612x612.jpg"),"Import Files", self)
         filebtn.setStatusTip("file btn clicked")
         filebtn.triggered.connect(self.toolb_clicked)
+        filebtn.setCheckable(False)
         tb.addAction(filebtn)
+        
 
-def toolb_clicked(self, s):
-    print("click", s)
+        self.setStatusBar(QStatusBar(self))
+        #menu bar yayyyyy
+        mb = self.menuBar()
+        file_menu = mb.addMenu("&File")
+        file_menu.addAction(filebtn)
+        file_menu.addSeparator()
+        f_submenu = file_menu.addMenu("Import File")
+        f_submenu.addAction(filebtn)
+
+    def toolb_clicked(self, s):
+            print("click", s)
+
+    class QFileDialog():
+         def __init__(self):
+              dialog = QFileDialog(self)
+              dialog.setNameFilter(tr(Text files(.*csv)))
+
+
+
+         
+
+
 app = QApplication([])
 window = MainWindow()
 window.show()
