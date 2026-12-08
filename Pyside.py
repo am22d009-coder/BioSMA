@@ -16,20 +16,30 @@ class MainWindow(QMainWindow):
         super().__init__()
         self.setWindowTitle("BioSMA Bio-signal Multivariate Analysis")
         label = QLabel("File") #Adding label
-        label.setAlignment(Qt.AlignmentFlag.AlignLeft)
+        label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
         self.setCentralWidget(label)
-        tb = QToolBar("File- main tool bar")#creating toolbar
+        
+        tb = QToolBar("File - main tool bar")#creating toolbar
         self.addToolBar(tb)
-        button = QCheckBox(tb)
-        
+              
+        filebtn = QAction("click File", self)
+        filebtn.setStatusTip("file btn clicked")
+        filebtn.triggered.connect(self.toolb_clicked)
+        tb.addAction(filebtn)
 
+def toolb_clicked(self, s):
+    print("click", s)
+app = QApplication([])
+window = MainWindow()
+window.show()
+app.exec()
 
-
-        
-        filebtn = QAction("File",self)
-        filebtn.setStatusTip("")
-
-
+# #creating an app variable
+# biosma = QApplication([])
+# mwindow = MainWindow()
+# mwindow.show
+# biosma.exec()
 
 # #qicon 
 # def icon()
@@ -43,24 +53,13 @@ class MainWindow(QMainWindow):
 
 # QDesktopservices.QUrl()
 
-#creating an app variable
-biosma = QApplication([])
-mwindow = MainWindow()
-mwindow.show
-biosma.exec()
 
 
 
 
 
-    
-#step1: read no of channels and sampling rate in oops
-#step2: remove dc offset - calculate mean avg and subtract each data point 
-#step3: apply band passfilter
-#step4: apply notch filter 
-#step5: 
 
-#module1 - fileopen and  sampling
+
 
 
 
