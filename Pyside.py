@@ -9,7 +9,7 @@ from PySide6.QtWidgets import (
     QStatusBar,
     QToolBar, QFileDialog,      
 )
-from Backendbios import  
+
 
 #methods - is a type of function defined inside a class - belongs to specific object, taking 'self' as their first parameter. 
 #creating a class mainwindow of the application
@@ -43,7 +43,11 @@ class MainWindow(QMainWindow):
         #FILE
         file_menu = mb.addMenu("&File")
         f_submenu = file_menu.addMenu("Import File")
+        # openfile = QFileDialog.getOpenFileName(self, "csv files (*.csv)")
         f_submenu.addAction(filebtn)
+        # file_menu.clicked.connect(self.openfile)
+
+
 
         f_submenu2 = file_menu.addMenu("Export file")
         f_submenu2.addAction(filebtn)
