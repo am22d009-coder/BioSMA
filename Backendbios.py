@@ -1,10 +1,8 @@
-import Pyside6
-import PySide6.QtGui  
+import sys
+import numpy
 
 
-class Qfiledialog(Qfiledialog):
 
-#load file action
 
 
 
