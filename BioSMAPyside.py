@@ -21,6 +21,8 @@ class MainWindow(QMainWindow):
               
 
         self.setStatusBar(QStatusBar(self))
+        self.settable = QTableWidget() #creating qtable widget
+        self.setCentralWidget(self.settable)
 
         
         #menu bar yayyyyy
@@ -34,10 +36,11 @@ class MainWindow(QMainWindow):
         #label the type of data - file type eg. image, text or file url, QAPP checks the compatibility of the data accessing through QMime, if its compatible then it unpacks the data. 
 
         f_importfile = file_menu.addAction( "Import File")
-        file_enterevent = QMimeData.urls(self.dragEnterEvent)
+        # file_enterevent = QMimeData.urls(self.dragEnterEvent)
     
         f_importfile.triggered.connect(self.open_file)
-        f_importfile.triggered.connect(self.dragEnterEvent)
+        # f_importfile.triggered.connect(self.dragEnterEvent)
+        # f_importfile.triggered.connect(self.dropEvent)
         
         # setUrls(), urls(), hasUrls()
         # qmimedata
@@ -66,11 +69,18 @@ class MainWindow(QMainWindow):
         #EDIT
 
         edit_menu = mb.addMenu("&Edit")
+        e_submenu1 = edit_menu.addAction("Cut")
+        e_submenu2 = edit_menu.addAction("Copy")
+        e_submenu3 = edit_menu.addAction("Paste")
+        e_submenu4 = edit_menu.addAction("Insert")
+        e_submenu5 = edit_menu.addAction("Delete")
 
 
 
 
+        #PLOT
         plot_menu = mb.addMenu("&Plot")
+
 
 
 
@@ -83,9 +93,17 @@ class MainWindow(QMainWindow):
 
         butter_high = signal_processing.addAction("Butterworth Highpass filter")
         butter_band = signal_processing.addAction("Butterworth Bandpass filter")
+        notch = signal_processing.addAction("Notch Filter")
+        wavelet = signal_processing.addAction("Wavelet Coherence")
+        
+
+
 
 
         feature_extraction = mb.addMenu("&Feature extraction")
+        segmentation = feature_extraction.addAction("Power Spectral Density")
+        segmentation1 = feature_extraction.addAction("Root Mean Square")
+        # psd_method = segmentation.associatedObjects("Welches Method")
 
 
 
@@ -105,25 +123,22 @@ class MainWindow(QMainWindow):
         # file_menu.addSeparator()
 
     def open_file(self):
-         openfile = QFileDialog.getOpenFileName(self, "csv file (*.csv)")
-
-    def dragEnterEvent(self, f_importfile):
-        file_enterevnt = QMimeData.urls(self)
-        if f_importfile.mimeData().hasUrls():
-             f_importfile.acceptProposedAction()
-             def dropEvent(self, f_importfile):
-                  if f_importfile.mimeData().hasUrls():
-                       for url in f_importfile.mimeData().urls():
-
+         openfile = QFileDialog.getOpenFileName(self, "Open CSV File", "", "CSV Files (*.csv);;All Files (*)")
+         
+       
+    # def dragEnterEvent(self):
+    #     file_enterevnt = QMimeData.urls(self)
+    #     # if f_importfile.mimeData().hasUrls():
+    #     #      f_importfile.acceptProposedAction()
              
+    # def dropEvent(self, f_importfile):
+    #             #   if f_importfile.mimeData().hasUrls():
+    #             #    for url in f_importfile.mimeData().urls():
+                                      
 
-        
-
-   
+         
 
 
-    def toolb_clicked(self, s):
-            print("click", s)
 
         #creating button-pc interaction to import the files
 
@@ -134,15 +149,10 @@ class MainWindow(QMainWindow):
     #           fileName = QFileDialog.getOpenFileName(self, ("Open Image"), "/home/jana", tr("Image Files (*.png *.jpg *.bmp)"))
     #           dialog.setNameFilter(fileName(.*csv))
     #            #should create using static function
-#what is tr and why it is not defined?
-#tr is a built in
-
-         
-
-
+  #what is tr and why it is not defined?
+   #tr is a built in
 app = QApplication([])
 window = MainWindow()
-
 window.show()
 app.exec()
 
