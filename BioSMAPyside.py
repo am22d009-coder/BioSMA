@@ -34,6 +34,7 @@ class MainWindow(QMainWindow):
         #label the type of data - file type eg. image, text or file url, QAPP checks the compatibility of the data accessing through QMime, if its compatible then it unpacks the data. 
 
         f_importfile = file_menu.addAction( "Import File")
+        file_enterevent = QMimeData.urls(self.dragEnterEvent)
     
         f_importfile.triggered.connect(self.open_file)
         f_importfile.triggered.connect(self.dragEnterEvent)
@@ -107,13 +108,12 @@ class MainWindow(QMainWindow):
          openfile = QFileDialog.getOpenFileName(self, "csv file (*.csv)")
 
     def dragEnterEvent(self, f_importfile):
-
+        file_enterevnt = QMimeData.urls(self)
         if f_importfile.mimeData().hasUrls():
              f_importfile.acceptProposedAction()
-
-    # def dropEvent(self, event):
-    #     if f_importfile.mimeData().hasUrls():
-    #          for url in f_importfile.mimeData().urls():
+             def dropEvent(self, f_importfile):
+                  if f_importfile.mimeData().hasUrls():
+                       for url in f_importfile.mimeData().urls():
 
              
 
